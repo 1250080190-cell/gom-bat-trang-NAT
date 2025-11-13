@@ -1,0 +1,46 @@
+@model RegisterModel
+
+<div asp-validation-summary="All"></div>
+
+<form method="post">
+    <div>
+        <label asp-for="Name">Name</label>
+        <div>
+            <input type="text" asp-for="Name">
+        </div>
+    </div>
+
+    <div>
+        <label asp-for="GivenName">Given Name</label>
+        <div>
+            <input type="text" asp-for="GivenName">
+        </div>
+    </div>
+
+    <div>
+        <label asp-for="Surname">Surname</label>
+        <div>
+            <input type="text" asp-for="Surname">
+        </div>
+    </div>
+
+    <!-- ctrl + d -->
+    <div>
+        <label asp-for="Email">Email</label>
+        <div>
+            <input type="email" asp-for="Email">
+        </div>
+    </div>
+
+    <div>
+        <label asp-for="Password">Password</label>
+        <div>
+            <input type="password" asp-for="Password">
+        </div>
+    </div>
+
+    <div></div>
+</form>
+
+<button>Register</button>
+<a href="/auth/login">Already account</a>

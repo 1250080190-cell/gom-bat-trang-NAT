@@ -1,0 +1,39 @@
+@using WebApp.Models
+@{
+    ViewData["Title"] = ViewBag.Category.Name;
+    ViewData["Description"] = ViewBag.Category.Description;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@ViewBag.Category.Name</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap">
+    @foreach(Category item in ViewBag.Categories)
+    {
+        <div class="flex-fill">
+            <a asp-action="category" asp-route-slug="@item.Slug" asp-route-id="@item.Id" asp-controller="Home">
+                <img src="/images/@item.ImageUrl" alt="@item.Name">
+            </a>
+            <div>
+                <a asp-controller="Home" asp-action="category" asp-route-id="@item.Id" asp-route-slug="@item.Slug">@item.Name</a>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title">@ViewBag.Category.Name</h1>
+    </div>
+    <div class="card-body">
+        <div><img src="/images/@ViewBag.Category.ImageUrl" alt="@ViewBag.Category.Name"></div>
+        <div>@ViewBag.Category.Description</div>
+        <h2>@ViewBag.Category.Heading</h2>
+        <div>@Html.Raw(ViewBag.Category.Introduction)</div>
+        <div>@Html.Raw(ViewBag.Category.Content)</div>
+    </div>
+</div>
